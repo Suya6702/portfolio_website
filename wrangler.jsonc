@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "suyashghunake-portfolio",
+  "name": "portfolio-website",
   "main": "worker/index.ts",
   "compatibility_date": "2025-02-14",
   "compatibility_flags": ["nodejs_compat"],
@@ -16,7 +16,7 @@
   },
   "vars": {
     "PORTFOLIO_OWNER": "Suyash Sunil Ghunake",
-    "GITHUB_USERNAME": "suyashghunake",
+    "GITHUB_USERNAME": "Suya6702",
     "CONTACT_EMAIL": "hello@suyashghunake.com"
   }
   // Uncomment after creating resources in Cloudflare dashboard / wrangler:
