@@ -35,7 +35,7 @@ export function CapabilitiesGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="flex flex-col justify-between rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-7 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--border-hover)]"
+              className="flex flex-col justify-between rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] p-7 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--border-hover)]"
             >
               <div>
                 <span className="font-mono text-xs tracking-[0.14em] text-[var(--accent-primary)]">
@@ -83,7 +83,7 @@ export function CapabilitiesGrid() {
                 href={exp.href}
                 target={exp.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="group rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/80 p-4 transition-all hover:border-[var(--border-hover)] hover:-translate-y-0.5"
+                className="group rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)]/80 p-4 transition-all hover:border-[var(--border-hover)] hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full bg-[var(--surface-tinted)] px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-[var(--accent-primary)]">

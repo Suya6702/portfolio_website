@@ -34,10 +34,10 @@ export function HeroSection({ portraitAnchorRef, onReplayGather }: HeroSectionPr
       <div className="relative z-10 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
         {/* Text Column */}
         <div className="flex flex-col items-start text-left lg:col-span-6">
-          {/* Editorial Serif Hero H1 — Scramble reveal first */}
-          <h1 className="type-hero text-[var(--text-primary)]">
+          {/* Hero H1 — Religath display font reserved exclusively for Suyash Ghunake */}
+          <h1 className="type-hero font-name text-[var(--text-primary)]">
             <ScrambleText text="Suyash " durationMs={620} />
-            <span className="italic text-[var(--accent-primary)]">
+            <span className="text-[var(--accent-primary)]">
               <ScrambleText
                 text="Ghunake"
                 delayMs={260}

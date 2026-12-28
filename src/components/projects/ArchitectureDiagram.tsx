@@ -6,7 +6,7 @@ export function ArchitectureDiagram({ blocks }: { blocks: ArchitectureBlock[] })
     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
       {blocks.map((block, idx) => (
         <div key={block.step} className="relative flex flex-col">
-          <div className="h-full rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 transition-colors hover:border-[var(--border-hover)]">
+          <div className="h-full rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 transition-colors hover:border-[var(--border-hover)]">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[0.65rem] tracking-[0.14em] text-[var(--text-muted)]">
                 NODE {block.step}

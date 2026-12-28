@@ -10,8 +10,8 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-[var(--font-serif)] text-2xl font-medium text-[var(--text-primary)]">
-              Suyash <span className="italic text-[var(--accent-primary)]">Ghunake</span>
+            <p className="font-name text-2xl tracking-[0.01em] text-[var(--text-primary)]">
+              Suyash <span className="text-[var(--accent-primary)]">Ghunake</span>
             </p>
             <p className="mt-1.5 text-sm text-[var(--text-muted)]">
               {siteConfig.role} · Built on React 19, Hono &amp; Cloudflare Edge

@@ -197,7 +197,7 @@ export function CoPilotDock() {
           role="dialog"
           aria-modal="false"
           aria-label="Agentic AI Co-Pilot"
-          className="no-print fixed inset-x-3 bottom-3 z-50 flex max-h-[82vh] flex-col overflow-hidden rounded-[16px] border border-[var(--border-hover)] bg-[var(--surface-card)]/95 shadow-[var(--shadow-card)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[440px] sm:max-h-[78vh]"
+          className="no-print fixed inset-x-3 bottom-3 z-50 flex max-h-[82vh] flex-col overflow-hidden rounded-none border border-[var(--border-hover)] bg-[var(--surface-card)]/95 shadow-[var(--shadow-card)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[440px] sm:max-h-[78vh]"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/85 px-4 py-3">
@@ -246,7 +246,7 @@ export function CoPilotDock() {
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
             {messages.length === 0 && (
               <div className="space-y-3">
-                <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
+                <div className="rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
                   <p className="text-sm font-medium text-[var(--text-primary)]">
                     Ask anything about Suyash’s work, architecture, or availability.
                   </p>
@@ -282,7 +282,7 @@ export function CoPilotDock() {
                   className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
                 >
                   <div
-                    className={`max-w-[92%] rounded-[14px] px-3.5 py-2.5 text-[0.86rem] leading-relaxed ${isUser
+                    className={`max-w-[92%] rounded-none px-3.5 py-2.5 text-[0.86rem] leading-relaxed ${isUser
                       ? "bg-[var(--accent-primary)] text-[var(--text-on-accent)] font-medium"
                       : "w-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-primary)]"
                       }`}
@@ -404,7 +404,7 @@ export function CoPilotDock() {
             )}
 
             {error && (
-              <div className="rounded-[8px] border border-[var(--status-err)]/40 bg-[var(--status-err)]/10 p-3 text-xs font-mono text-[var(--status-err)]">
+              <div className="rounded-none border border-[var(--status-err)]/40 bg-[var(--status-err)]/10 p-3 text-xs font-mono text-[var(--status-err)]">
                 Could not reach `/api/chat`. Check that the Cloudflare Worker dev plugin is running.
               </div>
             )}
@@ -447,7 +447,7 @@ export function CoPilotDock() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask, paste a JD, or scope an MVP…"
-                className="h-10 flex-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                className="h-10 flex-1 rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
               />
 
               {isStreaming ? (

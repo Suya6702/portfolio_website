@@ -229,7 +229,7 @@ export function ExperienceTimeline() {
                   className="relative"
                 >
                   <div
-                    className={`rounded-[16px] border bg-[var(--surface-card)] p-6 shadow-[var(--shadow-card)] transition-colors duration-300 ${
+                    className={`rounded-none border bg-[var(--surface-card)] p-6 shadow-[var(--shadow-card)] transition-colors duration-300 ${
                       lit
                         ? "border-[var(--border-hover)]"
                         : "border-[var(--border-subtle)]"

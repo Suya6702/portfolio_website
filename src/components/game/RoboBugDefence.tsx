@@ -1021,7 +1021,7 @@ export function RoboBugDefence() {
     <section ref={sectionRef} id="play" className="relative scroll-mt-24 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div
-          className={`rounded-[16px] border bg-[var(--surface-card)] p-5 sm:p-7 shadow-[var(--shadow-card)] transition-all duration-300 ${
+          className={`rounded-none border bg-[var(--surface-card)] p-5 sm:p-7 shadow-[var(--shadow-card)] transition-all duration-300 ${
             highlightGamePulse
               ? "border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40"
               : "border-[var(--border-subtle)]"
@@ -1045,7 +1045,7 @@ export function RoboBugDefence() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
-              <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-center">
+              <div className="rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-center">
                 <p className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                   Score
                 </p>
@@ -1053,7 +1053,7 @@ export function RoboBugDefence() {
                   {hud.score}
                 </p>
               </div>
-              <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-center">
+              <div className="rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-center">
                 <p className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                   Best
                 </p>
@@ -1061,7 +1061,7 @@ export function RoboBugDefence() {
                   {hud.bestScore}
                 </p>
               </div>
-              <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-center min-w-[78px]">
+              <div className="rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-center min-w-[78px]">
                 <p className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                   Boss In
                 </p>
@@ -1109,7 +1109,7 @@ export function RoboBugDefence() {
           {/* Game Arena + Right-Side Weapon Buttons */}
           <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-stretch">
             {/* Interactive Canvas Container */}
-            <div className="relative flex-1 overflow-hidden rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+            <div className="relative flex-1 overflow-hidden rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
               <canvas
                 ref={canvasRef}
                 onPointerMove={handleCanvasPointerMove}
@@ -1201,7 +1201,7 @@ export function RoboBugDefence() {
                   stateRef.current.weaponMode = "laser";
                   pushHud();
                 }}
-                className={`flex flex-col items-start justify-between rounded-[12px] border p-3 text-left transition-all cursor-pointer disabled:opacity-50 ${
+                className={`flex flex-col items-start justify-between rounded-none border p-3 text-left transition-all cursor-pointer disabled:opacity-50 ${
                   hud.weaponMode === "laser" && hud.phase === "playing"
                     ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/12"
                     : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[var(--border-hover)]"
@@ -1224,7 +1224,7 @@ export function RoboBugDefence() {
                 type="button"
                 disabled={hud.phase !== "playing" || hud.freezeCd > 0}
                 onClick={activateFreeze}
-                className="relative overflow-hidden flex flex-col items-start justify-between rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-[var(--border-hover)] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="relative overflow-hidden flex flex-col items-start justify-between rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-[var(--border-hover)] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {hud.freezeCd > 0 && (
                   <div
@@ -1256,7 +1256,7 @@ export function RoboBugDefence() {
                 type="button"
                 disabled={hud.phase !== "playing" || hud.satelliteCd > 0}
                 onClick={toggleSatelliteMode}
-                className={`relative overflow-hidden flex flex-col items-start justify-between rounded-[12px] border p-3 text-left transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                className={`relative overflow-hidden flex flex-col items-start justify-between rounded-none border p-3 text-left transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                   hud.weaponMode === "satellite"
                     ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 ring-1 ring-[var(--accent-primary)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[var(--border-hover)]"
@@ -1292,7 +1292,7 @@ export function RoboBugDefence() {
                 type="button"
                 disabled={hud.phase !== "playing" || hud.nukeCd > 0}
                 onClick={activateNuke}
-                className="relative overflow-hidden flex flex-col items-start justify-between rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-[var(--accent-secondary)]/70 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="relative overflow-hidden flex flex-col items-start justify-between rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-[var(--accent-secondary)]/70 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {hud.nukeCd > 0 && (
                   <div

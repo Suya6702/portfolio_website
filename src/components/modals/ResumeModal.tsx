@@ -17,7 +17,7 @@ export function ResumeModal() {
         if (e.target === e.currentTarget) setResumeOpen(false);
       }}
     >
-      <div className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[16px] border border-[var(--border-hover)] bg-[var(--surface-card)] shadow-[var(--shadow-card)]">
+      <div className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-none border border-[var(--border-hover)] bg-[var(--surface-card)] shadow-[var(--shadow-card)]">
         {/* Top Action Bar */}
         <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-3">
           <div>

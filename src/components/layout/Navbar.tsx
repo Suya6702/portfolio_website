@@ -74,8 +74,8 @@ export function Navbar() {
           }}
           className="group flex items-baseline gap-2.5 text-[var(--text-primary)]"
         >
-          <span className="font-[var(--font-serif)] text-[1.45rem] font-medium tracking-[-0.015em] leading-none">
-            Suyash <span className="italic text-[var(--accent-primary)]">Ghunake</span>
+          <span className="font-name text-[1.45rem] tracking-[0.01em] leading-none">
+            Suyash <span className="text-[var(--accent-primary)]">Ghunake</span>
           </span>
         </a>
 
@@ -140,7 +140,7 @@ export function Navbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileOpen && (
-        <div className="md:hidden mx-5 mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)]/95 p-4 backdrop-blur-xl shadow-[var(--shadow-card)]">
+        <div className="md:hidden mx-5 mt-3 rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)]/95 p-4 backdrop-blur-xl shadow-[var(--shadow-card)]">
           <div className="flex flex-col gap-1">
             {siteConfig.navItems.map((item) => (
               <a
@@ -150,7 +150,7 @@ export function Navbar() {
                   e.preventDefault();
                   handleNav(item.id);
                 }}
-                className={`rounded-xl px-4 py-2.5 text-sm font-medium ${activeId === item.id
+                className={`rounded-none px-4 py-2.5 text-sm font-medium ${activeId === item.id
                   ? "bg-[var(--surface-tinted)] text-[var(--accent-primary)]"
                   : "text-[var(--text-secondary)]"
                   }`}

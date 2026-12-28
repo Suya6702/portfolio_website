@@ -19,7 +19,7 @@ export function InspectTraceDrawer({ trace }: { trace: TraceMetadata }) {
       </button>
 
       {open && (
-        <div className="mt-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 font-mono text-[0.68rem] text-[var(--text-secondary)] space-y-2.5">
+        <div className="mt-2 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 font-mono text-[0.68rem] text-[var(--text-secondary)] space-y-2.5">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <div>
               <p className="text-[0.6rem] uppercase text-[var(--text-muted)]">Intent</p>

@@ -146,7 +146,7 @@ export function ContactSection({ decodeReady = true }: { decodeReady?: boolean }
               </button>
             </div>
 
-            <p className="mt-6 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 font-mono text-[0.7rem] leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-6 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 font-mono text-[0.7rem] leading-relaxed text-[var(--text-muted)]">
               Privacy note: When using the free-tier AI Co-Pilot scoper, please share high-level
               requirements only—never confidential NDA documents or secrets.
             </p>
@@ -156,7 +156,7 @@ export function ContactSection({ decodeReady = true }: { decodeReady?: boolean }
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-7 shadow-[var(--shadow-card)] space-y-4"
+              className="rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-7 shadow-[var(--shadow-card)] space-y-4"
             >
               {/* Honeypot hidden from real users */}
               <input
@@ -184,7 +184,7 @@ export function ContactSection({ decodeReady = true }: { decodeReady?: boolean }
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Rivera"
-                    className="mt-1.5 w-full rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                    className="mt-1.5 w-full rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -201,7 +201,7 @@ export function ContactSection({ decodeReady = true }: { decodeReady?: boolean }
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@company.com"
-                    className="mt-1.5 w-full rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                    className="mt-1.5 w-full rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -248,7 +248,7 @@ export function ContactSection({ decodeReady = true }: { decodeReady?: boolean }
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
                   placeholder="Share the problem you're solving, rough timeline, or role details..."
-                  className="mt-1.5 w-full resize-none rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="mt-1.5 w-full resize-none rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
 
@@ -269,7 +269,7 @@ export function ContactSection({ decodeReady = true }: { decodeReady?: boolean }
               {feedback && (
                 <p
                   role="status"
-                  className={`rounded-[8px] border px-3.5 py-2.5 text-xs font-mono ${
+                  className={`rounded-none border px-3.5 py-2.5 text-xs font-mono ${
                     status === "sent"
                       ? "border-[var(--status-ok)]/40 bg-[var(--status-ok)]/10 text-[var(--status-ok)]"
                       : "border-[var(--status-err)]/40 bg-[var(--status-err)]/10 text-[var(--status-err)]"

@@ -10,7 +10,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
   return (
     <article
       id={`project-${project.id}`}
-      className="group rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface-card)] transition-all duration-300 hover:border-[var(--border-hover)] shadow-[var(--shadow-card)] overflow-hidden"
+      className="group rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] transition-all duration-300 hover:border-[var(--border-hover)] shadow-[var(--shadow-card)] overflow-hidden"
     >
       {/* Top Meta & In-Place Toggle Header */}
       <div className="flex flex-col gap-4 border-b border-[var(--border-subtle)] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
@@ -19,10 +19,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
             {project.index}
           </span>
           <div>
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-              {project.category} · {project.year}
-            </p>
-            <h3 className="type-h3 mt-0.5 text-[var(--text-primary)]">{project.title}</h3>
+            <h3 className="type-h3 text-[var(--text-primary)]">{project.title}</h3>
           </div>
         </div>
 
@@ -96,7 +93,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
               <div className="grid grid-cols-3 gap-2 border-b border-[var(--border-subtle)] pb-3">
                 {project.metrics.map((m) => (
                   <div key={m.label}>
@@ -151,7 +148,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
           <ArchitectureDiagram blocks={project.architecture} />
 
           <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
+            <div className="rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
               <p className="type-micro text-[var(--accent-secondary)]">
                 Hardest Technical Bottleneck
               </p>
@@ -159,7 +156,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
                 {project.bottleneck}
               </p>
             </div>
-            <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
+            <div className="rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
               <p className="type-micro text-[var(--accent-primary)]">
                 Key Engineering Trade-off
               </p>

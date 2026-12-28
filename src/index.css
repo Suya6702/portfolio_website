@@ -1,9 +1,19 @@
 @import "tailwindcss";
 
+/* Custom Display Font — Reserved exclusively for "Suyash Ghunake" */
+@font-face {
+  font-family: "Religath";
+  src: url("/fonts/RELIGATH-Demo.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-name: "Religath", "Cormorant Garamond", Georgia, serif;
 
   --color-canvas: var(--bg-canvas);
   --color-subtle: var(--bg-subtle);
@@ -54,12 +64,10 @@
   --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.45);
   --shadow-btn-hover: 0 0 28px rgba(229, 184, 105, 0.35);
   --wash-hover: rgba(229, 184, 105, 0.08);
-  --ambient-glow: radial-gradient(
-    ellipse 60% 50% at 50% 42%,
-    rgba(229, 184, 105, 0.11) 0%,
-    rgba(201, 24, 43, 0.08) 40%,
-    transparent 75%
-  );
+  --ambient-glow: radial-gradient(ellipse 60% 50% at 50% 42%,
+      rgba(229, 184, 105, 0.11) 0%,
+      rgba(201, 24, 43, 0.08) 40%,
+      transparent 75%);
 }
 
 /* 04 — LIGHT MODE: SILK IVORY & VENETIAN RUBY */
@@ -91,12 +99,10 @@
   --shadow-card: 0 12px 32px rgba(23, 20, 18, 0.06);
   --shadow-btn-hover: 0 8px 24px rgba(201, 24, 43, 0.24);
   --wash-hover: rgba(23, 20, 18, 0.05);
-  --ambient-glow: radial-gradient(
-    ellipse 58% 48% at 50% 42%,
-    rgba(201, 24, 43, 0.06) 0%,
-    rgba(176, 131, 54, 0.05) 42%,
-    transparent 76%
-  );
+  --ambient-glow: radial-gradient(ellipse 58% 48% at 50% 42%,
+      rgba(201, 24, 43, 0.06) 0%,
+      rgba(176, 131, 54, 0.05) 42%,
+      transparent 76%);
 }
 
 @layer base {
@@ -134,13 +140,20 @@
   background-size: 72px 72px;
 }
 
+/* Display utility exclusively for the Suyash Ghunake wordmark & hero name */
+.font-name {
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-style: normal;
+}
+
 /* Responsive editorial type scale */
 .type-hero {
-  font-family: var(--font-serif);
+  font-family: var(--font-name);
   font-size: clamp(2.75rem, 6vw, 5.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  font-weight: 400;
 }
 
 .type-h2 {
@@ -258,6 +271,7 @@
     background: #ffffff !important;
     color: #171412 !important;
   }
+
   .no-print {
     display: none !important;
   }
@@ -267,6 +281,7 @@
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {

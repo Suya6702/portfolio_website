@@ -17,7 +17,7 @@ import { usePortfolio } from "../../context/PortfolioContext";
 
 export function ToolSkeleton({ label }: { label: string }) {
   return (
-    <div className="mt-2 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 animate-pulse">
+    <div className="mt-2 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 animate-pulse">
       <p className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[var(--accent-primary)]">
         {label}
       </p>
@@ -31,7 +31,7 @@ export function JDMatchCard({ data }: { data: JDMatchResult }) {
   const { navigateToSection, toggleProjectView } = usePortfolio();
 
   return (
-    <div className="mt-2.5 rounded-[12px] border border-[var(--border-hover)] bg-[var(--bg-subtle)] p-4 space-y-3">
+    <div className="mt-2.5 rounded-none border border-[var(--border-hover)] bg-[var(--bg-subtle)] p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="type-micro text-[var(--accent-primary)]">JD Fit Breakdown</span>
         <span className="rounded-full border border-[var(--status-ok)]/40 bg-[var(--status-ok)]/10 px-2.5 py-0.5 font-mono text-[0.65rem] text-[var(--status-ok)]">
@@ -107,7 +107,7 @@ export function ProjectScopeCard({ data }: { data: ProjectScopeResult }) {
   };
 
   return (
-    <div className="mt-2.5 rounded-[12px] border border-[var(--border-hover)] bg-[var(--bg-subtle)] p-4 space-y-3">
+    <div className="mt-2.5 rounded-none border border-[var(--border-hover)] bg-[var(--bg-subtle)] p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="type-micro text-[var(--accent-primary)]">Project Brief Card</span>
         <span className="font-mono text-[0.66rem] text-[var(--text-muted)]">
@@ -134,7 +134,7 @@ export function ProjectScopeCard({ data }: { data: ProjectScopeResult }) {
         {data.mvpPhases.map((p) => (
           <div
             key={p.phase}
-            className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2"
+            className="rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2"
           >
             <div className="flex items-center justify-between gap-2 font-mono text-[0.66rem]">
               <span className="text-[var(--text-primary)]">{p.phase}</span>
@@ -147,7 +147,7 @@ export function ProjectScopeCard({ data }: { data: ProjectScopeResult }) {
         ))}
       </div>
 
-      <div className="flex items-start gap-2 rounded-[8px] border border-[var(--status-warn)]/30 bg-[var(--status-warn)]/5 px-2.5 py-2 text-[0.66rem] text-[var(--text-secondary)]">
+      <div className="flex items-start gap-2 rounded-none border border-[var(--status-warn)]/30 bg-[var(--status-warn)]/5 px-2.5 py-2 text-[0.66rem] text-[var(--text-secondary)]">
         <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--status-warn)]" />
         <span>{data.privacyNotice}</span>
       </div>
@@ -166,7 +166,7 @@ export function ProjectScopeCard({ data }: { data: ProjectScopeResult }) {
 
 export function GithubActivityCard({ data }: { data: GithubActivityResult }) {
   return (
-    <div className="mt-2.5 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 space-y-2.5">
+    <div className="mt-2.5 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 type-micro text-[var(--accent-primary)]">
           <Github className="h-3.5 w-3.5" />@{data.username}
@@ -182,7 +182,7 @@ export function GithubActivityCard({ data }: { data: GithubActivityResult }) {
             href={r.url}
             target="_blank"
             rel="noreferrer"
-            className="flex items-start justify-between gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2 transition-colors hover:border-[var(--border-hover)]"
+            className="flex items-start justify-between gap-2 rounded-none border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2 transition-colors hover:border-[var(--border-hover)]"
           >
             <div className="min-w-0">
               <p className="truncate font-mono text-[0.72rem] font-medium text-[var(--text-primary)]">
@@ -210,7 +210,7 @@ export function GithubActivityCard({ data }: { data: GithubActivityResult }) {
 export function GameLauncherCard() {
   const { triggerGameLaunch, setCopilotOpen } = usePortfolio();
   return (
-    <div className="mt-2.5 flex items-center justify-between gap-3 rounded-[12px] border border-[var(--border-hover)] bg-[var(--surface-tinted)]/70 p-3.5">
+    <div className="mt-2.5 flex items-center justify-between gap-3 rounded-none border border-[var(--border-hover)] bg-[var(--surface-tinted)]/70 p-3.5">
       <div className="flex items-center gap-2.5">
         <Gamepad2 className="h-4 w-4 text-[var(--accent-primary)]" />
         <div>
