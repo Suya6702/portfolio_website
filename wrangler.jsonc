@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "suyashghunake-portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-02-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "PORTFOLIO_OWNER": "Suyash Sunil Ghunake",
+    "GITHUB_USERNAME": "suyashghunake",
+    "CONTACT_EMAIL": "hello@suyashghunake.com"
+  }
+  // Uncomment after creating resources in Cloudflare dashboard / wrangler:
+  // "kv_namespaces": [
+  //   { "binding": "PORTFOLIO_KV", "id": "<YOUR_KV_NAMESPACE_ID>" }
+  // ],
+  // "vectorize": [
+  //   { "binding": "VECTORIZE", "index_name": "suyash-portfolio-rag" }
+  // ]
+}

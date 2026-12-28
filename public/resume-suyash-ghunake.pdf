@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 820] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3261 >>
+stream
+BT
+/F2 20 Tf 1 0 0 1 50 770 Tm (Suyash Sunil Ghunake) Tj
+/F1 11 Tf 1 0 0 1 50 750 Tm (Full-Stack & AI/ML Software Engineer) Tj
+/F1 9 Tf 1 0 0 1 50 732 Tm (suyashghunake.com  |  hello@suyashghunake.com  |  github.com/suyashghunake  |  India \(IST / Remote\)) Tj
+/F2 10.5 Tf 1 0 0 1 50 698 Tm (SUMMARY) Tj
+/F1 9.5 Tf 1 0 0 1 50 682 Tm (High-agency Builder shipping end-to-end web products, citation-grounded RAG agents, and practical AI/ML pipelines.) Tj
+/F1 9.5 Tf 1 0 0 1 50 668 Tm (Bridges React 19 / TypeScript product craft with reliable retrieval, computer vision, and FastAPI backend systems.) Tj
+/F2 10.5 Tf 1 0 0 1 50 636 Tm (CORE CAPABILITIES) Tj
+/F1 9.5 Tf 1 0 0 1 50 620 Tm (Web Products: React 19, TypeScript, Next.js, Vite, Tailwind CSS v4, Framer Motion, HTML5 Canvas, Accessibility) Tj
+/F1 9.5 Tf 1 0 0 1 50 606 Tm (AI & ML Systems: LangChain, BM25 + Dense Retrieval, Cross-Encoders, CNNs, Transfer Learning, Vercel AI SDK, Zod) Tj
+/F1 9.5 Tf 1 0 0 1 50 592 Tm (Backend & Edge: Python \(FastAPI\), Node.js, Hono, Cloudflare Workers, MySQL, PostgreSQL, Redis, Docker) Tj
+/F2 10.5 Tf 1 0 0 1 50 560 Tm (SELECTED AI PROJECTS) Tj
+/F2 9.8 Tf 1 0 0 1 50 542 Tm (01. MatchSense AI - Hybrid Retrieval & Explainable Candidate Matching) Tj
+/F1 9.1 Tf 1 0 0 1 50 528 Tm (Four-stage pipeline \(BM25, MiniLM, RRF, cross-encoder reranking\) benchmarked on 8,200 job postings.) Tj
+/F1 9.1 Tf 1 0 0 1 50 514 Tm (Metrics: Recall@5: 0.94, MRR: 0.91, nDCG@10: 0.88, Precision@10: 0.81 | P95: 15ms fast / 131ms hybrid via FastAPI.) Tj
+/F2 9.8 Tf 1 0 0 1 50 488 Tm (02. Gym AI Chat Coach - Domain-Specific RAG Chatbot) Tj
+/F1 9.1 Tf 1 0 0 1 50 474 Tm (LangChain RAG over exercise, nutrition & recovery docs with conversation buffers and live MySQL member context.) Tj
+/F1 9.1 Tf 1 0 0 1 50 460 Tm (Uses system role prompts, few-shot Q&A examples, and output format constraints for personalized coaching.) Tj
+/F2 9.8 Tf 1 0 0 1 50 434 Tm (03. Emotion Detection AI - Multi-Class Facial Expression Classifier) Tj
+/F1 9.1 Tf 1 0 0 1 50 420 Tm (Two-stage pipeline \(face detection + transfer-learned CNN\) classifying 7 facial emotions across images & video.) Tj
+/F1 9.1 Tf 1 0 0 1 50 406 Tm (Trained with flip, rotation & brightness jitter; exposed via FastAPI returning per-face labels & confidence scores.) Tj
+/F2 10.5 Tf 1 0 0 1 50 374 Tm (EXPERIENCE) Tj
+/F2 9.8 Tf 1 0 0 1 50 356 Tm (Full-Stack & AI/ML Software Engineer - Independent Builder  \(2024 - Present\)) Tj
+/F1 9.3 Tf 1 0 0 1 50 342 Tm (- Architected hybrid retrieval, RAG pipelines, computer vision APIs, and full-stack web apps with schema guards.) Tj
+/F1 9.3 Tf 1 0 0 1 50 328 Tm (- Cut inference latency and cost via tiered retrieval paths, caching, and structured prompt constraints.) Tj
+/F2 9.8 Tf 1 0 0 1 50 304 Tm (Software Engineering Builds & Open Source  \(2022 - 2024\)) Tj
+/F1 9.3 Tf 1 0 0 1 50 290 Tm (- Delivered REST/SSE APIs, relational schemas, authentication, and real-time browser Canvas systems.) Tj
+/F2 10.5 Tf 1 0 0 1 50 258 Tm (EDUCATION) Tj
+/F1 9.5 Tf 1 0 0 1 50 242 Tm (Bachelor of Engineering / Technology in Computer Science  \(Update with University & Year\)) Tj
+/F1 9.5 Tf 1 0 0 1 50 228 Tm (Coursework: DSA, DBMS, Operating Systems, Computer Networks, Machine Learning.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3708
+%%EOF
