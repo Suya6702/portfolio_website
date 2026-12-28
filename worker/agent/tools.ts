@@ -124,7 +124,7 @@ export function buildFreelanceScope(idea: string): ProjectScopeResult {
     ],
     estimatedTimeline: isAi ? "3–4 weeks" : "4–6 weeks",
     privacyNotice:
-      "Free-tier AI notice: Please do not paste confidential NDA documents, credentials, or private customer data here. Email hello@suyashghunake.com for sensitive briefs.",
+      "Free-tier AI notice: Please do not paste confidential NDA documents, credentials, or private customer data here. Email ghunakesuyash2002@gmail.com for sensitive briefs.",
   };
 }
 

@@ -1,24 +1,31 @@
-# Experience & Track Record
+# Experience, Education & Certifications
 
-## Experience
-### Full-Stack & AI/ML Software Engineer (Independent / Builder)
-**Period:** 2024 – Present
-- Designed and shipped end-to-end web products and practical AI workflows for clients and personal R&D.
-- Built edge-first RAG co-pilots, tool-calling assistants, document intelligence pipelines, and voice-enabled web interfaces with strict schema validation and graceful fallbacks.
-- Reduced inference costs and tail latency through KV caching, tiered model routing, and chunk-level retrieval evaluation.
+## Junior Software Developer — Seaquid Technology Pvt. Ltd
+**Period:** Sep 2024 – Jul 2026 | Kolhapur
+- Engineered 112 REST API endpoints for a multi-tenant analytics platform serving dynamic, data-driven reports to 5+ enterprise clients across industries.
+- Reduced API response latency by 40% (2.5s → 1.5s at P95) through composite MySQL index design, query restructuring, and server-side result caching.
+- Developed normalized relational schemas for backend data pipelines, reducing average query execution time by 35% by eliminating redundant cross-table joins.
+- Delivered full gym management software — member lifecycle, attendance tracking, billing, and trainer assignment — integrated as the structured data backend for the Gym AI Chat Coach.
+- Integrated third-party REST APIs (payment gateway, email service, data providers) into the platform backend using standardized adapter patterns.
 
-### Software Engineering Builds & Open Source
-**Period:** 2022 – 2024
-- Architected full-stack TypeScript and Python applications spanning REST/SSE APIs, relational data modeling, authentication, and real-time browser graphics.
-- Contributed modular utilities covering vector ingestion, client-side ML experiments, and responsive UI primitives.
+## Software Developer Intern — Magna Seating Pvt. Ltd
+**Period:** Feb 2024 – Apr 2024 | Pune
+- Built a Python/SQL ETL pipeline to extract, transform, and load quality-control data from an ERP system into a reporting database for downstream analysis.
+- Automated Excel report generation via VBA macros, reducing per-report time from 3+ hours to under 10 minutes — an estimated 25+ hours/week saved across a 30-member operations team.
+- Introduced structured logging conventions across scripts, reducing mean time to diagnose issues during maintenance cycles.
 
 ## Education
-### Bachelor's Degree in Computer Science / Engineering
-- Core coursework: Data Structures & Algorithms, Database Management Systems, Operating Systems, Computer Networks, Machine Learning.
-- Note: Update with exact university name and graduation year, then run `npm run ingest`.
+### B.Tech in Computer Engineering — KIT's College of Engineering, Kolhapur (Shivaji University)
+**Graduated:** Jun 2024
+Relevant Coursework: Data Structures & Algorithms, DBMS, Web Development, Software Engineering, System Design.
+
+## Certifications & Learning
+- Hugging Face NLP Course — Transformers, tokenization, model fine-tuning pipelines
+- LangChain for LLM Application Development — RAG, agents, memory, retrieval chains
+- OpenAI API in Practice — Prompt engineering, function calling, embeddings
 
 ## Verified Contact Links
 - Website: https://suyashghunake.com
-- Email: hello@suyashghunake.com
-- GitHub: https://github.com/suyashghunake
-- LinkedIn: https://linkedin.com/in/suyashghunake
+- Email: ghunakesuyash2002@gmail.com
+- GitHub: https://github.com/Suya6702
+- LinkedIn: https://www.linkedin.com/in/suyash-ghunake

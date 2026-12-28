@@ -5,7 +5,7 @@ import { usePortfolio } from "../../context/PortfolioContext";
 import { LightBulbToggle } from "./LightBulbToggle";
 
 export function Navbar() {
-  const { setResumeOpen, setCopilotOpen, scanToSection, scanState } = usePortfolio();
+  const { setResumeOpen, setCopilotOpen, navigateToSection } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
@@ -13,14 +13,7 @@ export function Navbar() {
   useEffect(() => {
     const syncActive = () => {
       setScrolled(window.scrollY > 24);
-      const nearBottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 120;
-      if (nearBottom) {
-        setActiveId("contact");
-        return;
-      }
-      const ids = ["home", "work", "play", "about", "contact"];
+      const ids = ["home", "work", "about", "play", "contact"];
       const offset = window.scrollY + 180;
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);
@@ -33,18 +26,11 @@ export function Navbar() {
 
     const onPopState = () => {
       const hashId = window.location.hash.replace(/^#/, "");
-      const validIds = ["home", "work", "play", "about", "contact"];
+      const validIds = ["home", "work", "about", "play", "contact"];
       if (hashId && validIds.includes(hashId)) {
         setActiveId(hashId);
-        if (hashId === "contact" && document.querySelector("[data-curtain='active']")) {
-          window.scrollTo({
-            top: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
-            behavior: "auto",
-          });
-        } else {
-          const el = document.getElementById(hashId);
-          if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
-        }
+        const el = document.getElementById(hashId);
+        if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
       } else {
         window.scrollTo({ top: 0, behavior: "auto" });
         setActiveId("home");
@@ -64,9 +50,11 @@ export function Navbar() {
 
   const handleNav = (id: string) => {
     setMobileOpen(false);
-    if (scanState.active) return;
     setActiveId(id);
-    scanToSection(id);
+    if (window.location.hash !== `#${id}`) {
+      window.history.pushState(null, "", `#${id}`);
+    }
+    navigateToSection(id);
   };
 
   return (

@@ -45,8 +45,8 @@ const BUG_SPECS: Record<BugKind, BugSpec> = {
     baseSpeed: 108,
     radius: 13,
     score: 10,
-    bodyColor: "#F59E0B",
-    trimColor: "#FDE68A",
+    bodyColor: "#E5B869", // Champagne Gold
+    trimColor: "#FBF5EE",
   },
   crawler: {
     kind: "crawler",
@@ -54,8 +54,8 @@ const BUG_SPECS: Record<BugKind, BugSpec> = {
     baseSpeed: 64,
     radius: 16,
     score: 20,
-    bodyColor: "#38BDF8",
-    trimColor: "#BAE6FD",
+    bodyColor: "#B08336", // Antique Bronze
+    trimColor: "#F0CA82",
   },
   tank: {
     kind: "tank",
@@ -63,8 +63,8 @@ const BUG_SPECS: Record<BugKind, BugSpec> = {
     baseSpeed: 38,
     radius: 22,
     score: 60,
-    bodyColor: "#A855F7",
-    trimColor: "#E9D5FF",
+    bodyColor: "#6B4349", // Oxblood Slate
+    trimColor: "#D6C7C2",
   },
   boss: {
     kind: "boss",
@@ -72,8 +72,8 @@ const BUG_SPECS: Record<BugKind, BugSpec> = {
     baseSpeed: 22,
     radius: 34,
     score: 250,
-    bodyColor: "#EF4444",
-    trimColor: "#FECACA",
+    bodyColor: "#C9182B", // Venetian Ruby
+    trimColor: "#F0CA82",
   },
 };
 
@@ -131,12 +131,12 @@ interface WireDef {
 }
 
 const HANGING_WIRES: WireDef[] = [
-  { anchorX: 16, anchorY: 26, len: 92, color: "#EF4444", phase: 0.2, swayAmp: 8 },
+  { anchorX: 16, anchorY: 26, len: 92, color: "#C9182B", phase: 0.2, swayAmp: 8 },
   { anchorX: 34, anchorY: 54, len: 74, color: "#E5B869", phase: 1.4, swayAmp: 7 },
-  { anchorX: 22, anchorY: 164, len: 68, color: "#38BDF8", phase: 2.6, swayAmp: 6 },
-  { anchorX: 48, anchorY: 212, len: 86, color: "#4ADE80", phase: 3.7, swayAmp: 9 },
-  { anchorX: 28, anchorY: 318, len: 76, color: "#F59E0B", phase: 4.5, swayAmp: 7 },
-  { anchorX: 14, anchorY: 368, len: 42, color: "#F472B6", phase: 5.4, swayAmp: 5 },
+  { anchorX: 22, anchorY: 164, len: 68, color: "#D6C7C2", phase: 2.6, swayAmp: 6 },
+  { anchorX: 48, anchorY: 212, len: 86, color: "#B08336", phase: 3.7, swayAmp: 9 },
+  { anchorX: 28, anchorY: 318, len: 76, color: "#9E8681", phase: 4.5, swayAmp: 7 },
+  { anchorX: 14, anchorY: 368, len: 42, color: "#A51222", phase: 5.4, swayAmp: 5 },
 ];
 
 // Deterministic jagged tear polygon for the broken left side of the website
@@ -376,7 +376,7 @@ export function RoboBugDefence() {
     s.freezeCd = FREEZE_COOLDOWN;
     s.weaponMode = "laser";
     for (const b of s.bugs) {
-      spawnBurst(b.x, b.y, "#38BDF8", 7, 85);
+      spawnBurst(b.x, b.y, "#D6C7C2", 7, 85);
     }
     pushHud();
   }, [pushHud, spawnBurst]);
@@ -662,10 +662,12 @@ export function RoboBugDefence() {
         ctx.fill();
       }
 
-      // 3. Freeze tint overlay when active
+      // 3. Freeze veil matching theme neutrals when active
       if (s.freezeActive > 0) {
-        const alpha = Math.min(0.22, (s.freezeActive / FREEZE_DURATION) * 0.22 + 0.06);
-        ctx.fillStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+        const alpha = Math.min(0.24, (s.freezeActive / FREEZE_DURATION) * 0.22 + 0.06);
+        ctx.fillStyle = isDark
+          ? `rgba(214, 199, 194, ${alpha.toFixed(3)})`
+          : `rgba(122, 112, 103, ${alpha.toFixed(3)})`;
         ctx.fillRect(0, 0, ARENA_W, ARENA_H);
       }
 
@@ -697,8 +699,15 @@ export function RoboBugDefence() {
       for (const b of s.bugs) {
         const spec = BUG_SPECS[b.kind];
         const frozen = s.freezeActive > 0;
-        const body = b.hitFlash > 0 ? "#FFFFFF" : frozen ? "#38BDF8" : spec.bodyColor;
-        const trim = frozen ? "#E0F2FE" : spec.trimColor;
+        const body =
+          b.hitFlash > 0
+            ? "#FBF5EE"
+            : frozen
+              ? isDark
+                ? "#9E8681"
+                : "#7A7067"
+              : spec.bodyColor;
+        const trim = frozen ? "#FBF5EE" : spec.trimColor;
 
         ctx.save();
         ctx.translate(b.x, b.y);
@@ -1215,21 +1224,21 @@ export function RoboBugDefence() {
                 type="button"
                 disabled={hud.phase !== "playing" || hud.freezeCd > 0}
                 onClick={activateFreeze}
-                className="relative overflow-hidden flex flex-col items-start justify-between rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-sky-400/60 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="relative overflow-hidden flex flex-col items-start justify-between rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-[var(--border-hover)] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {hud.freezeCd > 0 && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 bg-sky-400/15"
+                    className="pointer-events-none absolute inset-y-0 left-0 bg-[var(--text-secondary)]/15"
                     style={{ width: `${(hud.freezeCd / FREEZE_COOLDOWN) * 100}%` }}
                   />
                 )}
                 <div className="relative z-10 flex w-full items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-                    <Snowflake className="h-3.5 w-3.5 text-sky-400" />
+                    <Snowflake className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                     Freeze
                   </span>
-                  <span className="font-mono text-[0.62rem] text-sky-400">
+                  <span className="font-mono text-[0.62rem] text-[var(--text-secondary)]">
                     {hud.freezeActive > 0
                       ? `${formatTimer(hud.freezeActive)} ON`
                       : hud.freezeCd > 0
@@ -1283,21 +1292,21 @@ export function RoboBugDefence() {
                 type="button"
                 disabled={hud.phase !== "playing" || hud.nukeCd > 0}
                 onClick={activateNuke}
-                className="relative overflow-hidden flex flex-col items-start justify-between rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-red-400/60 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="relative overflow-hidden flex flex-col items-start justify-between rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-[var(--accent-secondary)]/70 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {hud.nukeCd > 0 && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 bg-red-500/18"
+                    className="pointer-events-none absolute inset-y-0 left-0 bg-[var(--accent-secondary)]/18"
                     style={{ width: `${(hud.nukeCd / NUKE_COOLDOWN) * 100}%` }}
                   />
                 )}
                 <div className="relative z-10 flex w-full items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-                    <Flame className="h-3.5 w-3.5 text-red-400" />
+                    <Flame className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
                     Nuke
                   </span>
-                  <span className="font-mono text-[0.62rem] text-red-400">
+                  <span className="font-mono text-[0.62rem] text-[var(--accent-secondary)]">
                     {hud.nukeCd > 0 ? formatTimer(hud.nukeCd) : "READY"}
                   </span>
                 </div>
@@ -1311,16 +1320,16 @@ export function RoboBugDefence() {
           {/* Bug Legend Strip */}
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[0.66rem] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" /> Runner (1 HP · fast)
+              <span className="h-2.5 w-2.5 rounded-full bg-[#E5B869]" /> Runner (1 HP · fast)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8]" /> Crawler (2 HP)
+              <span className="h-2.5 w-2.5 rounded-full bg-[#B08336]" /> Crawler (2 HP)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#A855F7]" /> Tank (6 HP · slow)
+              <span className="h-2.5 w-2.5 rounded-full bg-[#6B4349]" /> Tank (6 HP · slow)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" /> Boss (20 HP · every 30s)
+              <span className="h-2.5 w-2.5 rounded-full bg-[#C9182B]" /> Boss (20 HP · every 30s)
             </span>
           </div>
         </div>

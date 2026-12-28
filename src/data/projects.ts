@@ -85,8 +85,8 @@ export const projects: ProjectItem[] = [
       "Balancing retrieval accuracy against real-time recruiter latency across 8,200 job postings without running heavy cross-encoder reranking on every keystroke.",
     tradeOff:
       "Implemented a tiered latency strategy—15ms P95 BM25-only for instant autocomplete vs. 131ms P95 hybrid + cross-encoder reranking for deep candidate screening (nDCG@10: 0.88, Precision@10: 0.81).",
-    liveUrl: "https://suyashghunake.com/#work",
-    repoUrl: "https://github.com/suyashghunake",
+    liveUrl: "",
+    repoUrl: "",
     previewHighlights: [
       "Benchmarked on 8,200 job postings (nDCG@10: 0.88, Precision@10: 0.81)",
       "Tiered latency: 15ms P95 autocomplete vs. 131ms P95 deep screening",
@@ -148,8 +148,8 @@ export const projects: ProjectItem[] = [
       "Blending unstructured vector retrieval (exercises/nutrition/recovery) cleanly with relational member records while maintaining coherent multi-turn coaching context.",
     tradeOff:
       "Enforced system role prompts, few-shot Q&A exemplars, and output format constraints alongside conversation buffers—trading slightly tighter prompt structure for consistent, personalized coaching replies.",
-    liveUrl: "https://suyashghunake.com/#work",
-    repoUrl: "https://github.com/suyashghunake",
+    liveUrl: "",
+    repoUrl: "",
     previewHighlights: [
       "Multi-turn session continuity powered by conversation buffers",
       "Live MySQL injection for workout history, progress & tier",
@@ -211,8 +211,8 @@ export const projects: ProjectItem[] = [
       "Generalizing across uneven lighting, head tilt, and video frame variations across 7 closely related facial expression classes.",
     tradeOff:
       "Decoupled inference into a two-stage detector → CNN classifier instead of end-to-end classification, accepting slight extra per-frame detection work for cleaner face crops and higher prediction reliability.",
-    liveUrl: "https://suyashghunake.com/#work",
-    repoUrl: "https://github.com/suyashghunake",
+    liveUrl: "",
+    repoUrl: "",
     previewHighlights: [
       "Trained with horizontal flip, random rotation & brightness jitter",
       "Supports both static images and multi-frame video inputs",

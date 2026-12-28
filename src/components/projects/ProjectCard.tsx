@@ -174,22 +174,26 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
       {/* Footer Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-6 py-4 sm:px-7">
         <div className="flex flex-wrap items-center gap-4 text-[0.74rem] font-mono uppercase tracking-[0.1em]">
-          <a
-            href={project.liveUrl}
-            target={project.liveUrl.startsWith("http") ? "_blank" : undefined}
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
-          >
-            Live Demo <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
-          >
-            <Github className="h-3.5 w-3.5" /> Source Code
-          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target={project.liveUrl.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+            >
+              Live Demo <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+            >
+              <Github className="h-3.5 w-3.5" /> Source Code
+            </a>
+          )}
         </div>
 
         <button

@@ -1,4 +1,4 @@
-import { Download, Printer, X } from "lucide-react";
+import { Download, ExternalLink, Printer, X } from "lucide-react";
 import { siteConfig } from "../../data/siteConfig";
 import { projects } from "../../data/projects";
 import { capabilityPillars, experienceTimeline } from "../../data/capabilities";
@@ -30,14 +30,23 @@ export function ResumeModal() {
               {siteConfig.fullName} · Printable ATS-friendly layout
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={siteConfig.resumePath}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline px-3.5 py-1.5 text-[0.68rem]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Open PDF
+            </a>
             <button
               type="button"
               onClick={() => window.print()}
               className="btn-outline px-3.5 py-1.5 text-[0.68rem]"
             >
               <Printer className="h-3.5 w-3.5" />
-              Print / Save PDF
+              Print
             </button>
             <a
               href={siteConfig.resumePath}

@@ -40,9 +40,6 @@ interface PortfolioContextValue {
   underTheHoodMap: Record<string, boolean>;
   toggleProjectView: (projectId: string, force?: boolean) => void;
   navigateToSection: (sectionId: string) => void;
-  scanToSection: (sectionId: string) => void;
-  scanState: { active: boolean; runId: number };
-  completeRobotScan: () => void;
   highlightGamePulse: boolean;
   triggerGameLaunch: () => void;
   contactPrefill: string;
@@ -64,12 +61,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [underTheHoodMap, setUnderTheHoodMap] = useState<Record<string, boolean>>({});
   const [highlightGamePulse, setHighlightGamePulse] = useState(false);
   const [contactPrefill, setContactPrefill] = useState("");
-  const [scanState, setScanState] = useState<{ active: boolean; runId: number }>({
-    active: false,
-    runId: 0,
-  });
-  const isScanningRef = useRef(false);
-  const scanSafetyTimerRef = useRef<number | null>(null);
 
   const audioLevelRef = useRef<number>(0);
   const voiceRef = useRef<VoiceController | null>(null);
@@ -177,89 +168,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  const jumpToSectionImmediate = useCallback((sectionId: string) => {
-    const clean = sectionId.replace(/^#/, "");
-    const targetId = clean === "projects" ? "work" : clean;
-
-    if (targetId === "contact") {
-      const curtain = document.querySelector("[data-curtain='active']");
-      if (curtain) {
-        window.scrollTo({
-          top: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
-          behavior: "auto",
-        });
-        return;
-      }
-    }
-
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: "auto", block: "start" });
-    }
-  }, []);
-
-  const completeRobotScan = useCallback(() => {
-    if (scanSafetyTimerRef.current !== null) {
-      window.clearTimeout(scanSafetyTimerRef.current);
-      scanSafetyTimerRef.current = null;
-    }
-    isScanningRef.current = false;
-    setScanState((prev) => (prev.active ? { ...prev, active: false } : prev));
-  }, []);
-
-  const scanToSection = useCallback(
-    (sectionId: string) => {
-      const clean = sectionId.replace(/^#/, "");
-      if (clean === "resume") {
-        setResumeOpen(true);
-        return;
-      }
-
-      // Ignore extra clicks while the scan transition is already playing
-      if (isScanningRef.current) return;
-
-      const targetId = clean === "projects" ? "work" : clean;
-      const hash = `#${targetId}`;
-
-      // Keep URL hash & browser Back/Forward history accurate
-      if (window.location.hash !== hash) {
-        window.history.pushState(null, "", hash);
-      }
-
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) {
-        jumpToSectionImmediate(targetId);
-        return;
-      }
-
-      isScanningRef.current = true;
-      setScanState((prev) => ({ active: true, runId: prev.runId + 1 }));
-
-      // Jump instantly behind the solid opaque curtain right on the next frame
-      window.requestAnimationFrame(() => {
-        jumpToSectionImmediate(targetId);
-      });
-
-      // Safety unlock in case the animation event is interrupted (always < 0.6s)
-      if (scanSafetyTimerRef.current !== null) {
-        window.clearTimeout(scanSafetyTimerRef.current);
-      }
-      scanSafetyTimerRef.current = window.setTimeout(() => {
-        completeRobotScan();
-      }, 590);
-    },
-    [completeRobotScan, jumpToSectionImmediate]
-  );
-
-  // Clean up safety timer on unmount
-  useEffect(() => {
-    return () => {
-      if (scanSafetyTimerRef.current !== null) {
-        window.clearTimeout(scanSafetyTimerRef.current);
-      }
-    };
-  }, []);
-
   const navigateToSection = useCallback((sectionId: string) => {
     const clean = sectionId.replace(/^#/, "");
     if (clean === "resume") {
@@ -267,16 +175,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       return;
     }
     const targetId = clean === "projects" ? "work" : clean;
-    if (targetId === "contact") {
-      const curtain = document.querySelector("[data-curtain='active']");
-      if (curtain) {
-        window.scrollTo({
-          top: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
-          behavior: "smooth",
-        });
-        return;
-      }
-    }
     const el = document.getElementById(targetId);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -351,9 +249,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       underTheHoodMap,
       toggleProjectView,
       navigateToSection,
-      scanToSection,
-      scanState,
-      completeRobotScan,
       highlightGamePulse,
       triggerGameLaunch,
       contactPrefill,
@@ -380,9 +275,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       underTheHoodMap,
       toggleProjectView,
       navigateToSection,
-      scanToSection,
-      scanState,
-      completeRobotScan,
       highlightGamePulse,
       triggerGameLaunch,
       contactPrefill,

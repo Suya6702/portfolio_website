@@ -39,31 +39,37 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href={siteConfig.social.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              aria-label="Email Suyash"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
+            {siteConfig.social.github && (
+              <a
+                href={siteConfig.social.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]"
+              >
+                <Github className="h-4 w-4" />
+              </a>
+            )}
+            {siteConfig.social.linkedin && (
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+            )}
+            {siteConfig.email && (
+              <a
+                href={`mailto:${siteConfig.email}`}
+                aria-label="Email Suyash"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
 

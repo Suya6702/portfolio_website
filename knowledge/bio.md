@@ -2,20 +2,22 @@
 
 ## Identity
 Name: Suyash Sunil Ghunake
-Title: Full-Stack & AI/ML Software Engineer
+Title: AI Engineer | RAG & Information Retrieval | LLM Applications | Python · FastAPI · LangChain
 Domain: https://suyashghunake.com
-Email: hello@suyashghunake.com
-Location: India (remote-ready, IST / UTC+5:30)
+Email: ghunakesuyash2002@gmail.com
+GitHub: https://github.com/Suya6702
+LinkedIn: https://www.linkedin.com/in/suyash-ghunake
+Location: India (Kolhapur / Pune · Remote-ready, IST / UTC+5:30)
 
-## Positioning
-Suyash is a high-agency Builder who bridges end-to-end product engineering and practical AI/ML systems. Rather than treating AI as isolated Jupyter notebooks or brittle prompt wrappers, he ships production web applications with typed APIs, clean state architecture, observability, and measurable reliability.
+## Professional Summary
+AI Engineer with 1.5+ years of professional backend/software development experience and hands-on expertise in RAG systems, information retrieval, and LLM applications. Designed and benchmarked a four-stage hybrid retrieval pipeline (BM25 → dense vector search → RRF → cross-encoder reranking) evaluated on 8,200 job postings, achieving Recall@5 of 0.94 and nDCG@10 of 0.88. Built production-oriented RAG chatbots, CNN-based computer vision classifiers, and REST APIs serving enterprise clients, backed by measurable latency optimization and database performance tuning.
 
-## Core Focus Pillars
-1. **End-to-End Web Products** — React 19, TypeScript, Next.js/Vite, Tailwind CSS v4, accessible UI systems, and low-CLS interactive frontends.
-2. **Practical AI & ML Systems** — RAG pipelines, tool-calling agents, structured output validation (Zod), vector databases, LLM evaluation, and voice interfaces (STT/TTS).
-3. **Backend & API Architecture** — Node.js, Python (FastAPI), Hono, PostgreSQL, Redis/KV caching, Cloudflare Workers, Docker, rate limiting, and resilient fallbacks.
-
-## Working Style
-- Ships vertical slices quickly with clean architecture and automated verification.
-- Prefers boring, maintainable foundations over hype, reserving complexity strictly for high-leverage problems.
-- Prioritizes clear trade-off communication with both technical teams and non-technical founders.
+## Technical Skills
+- **LLM / Generative AI:** OpenAI API, Claude API, LangChain, Hugging Face Transformers, Prompt Engineering, RAG Systems, Vector Databases (ChromaDB, Pinecone)
+- **Information Retrieval:** BM25, Dense Vector Search, Reciprocal Rank Fusion (RRF), Cross-Encoder Reranking, Sentence-Transformers (MiniLM), Hybrid Search, Evaluation Metrics (nDCG, MRR, Recall@5, Precision@10)
+- **Machine Learning / NLP:** Sentence Embeddings, Cosine Similarity, Text Classification, NLP Pipelines, Scikit-learn
+- **Computer Vision:** CNN, Transfer Learning (ResNet, EfficientNet), Image Classification, PyTorch, OpenCV
+- **Backend / APIs:** Python (FastAPI), PHP (Laravel), REST API Design, ETL Pipelines
+- **Databases:** MySQL, Database Optimization, Query Performance Tuning
+- **Frontend / Tools:** React.js, Next.js, JavaScript, Git, Docker (basic), AWS (basic), Postman
+- **Data Structures & Algorithms:** Arrays, Strings, Linked Lists, Stacks, Queues, Hashing, Trees, Graphs, Sorting, Searching, Recursion, Dynamic Programming, Time & Space Complexity

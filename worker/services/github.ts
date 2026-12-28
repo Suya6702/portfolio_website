@@ -19,7 +19,7 @@ const SNAPSHOT_REPOS: GithubRepoSummary[] = [
     language: "Python",
     stars: 12,
     updatedAt: "2026-12-27",
-    url: "https://github.com/suyashghunake",
+    url: "https://github.com/Suya6702",
   },
   {
     name: "gym-ai-chat-coach",
@@ -28,7 +28,7 @@ const SNAPSHOT_REPOS: GithubRepoSummary[] = [
     language: "Python",
     stars: 8,
     updatedAt: "2026-10-14",
-    url: "https://github.com/suyashghunake",
+    url: "https://github.com/Suya6702",
   },
   {
     name: "emotion-detection-ai",
@@ -37,14 +37,14 @@ const SNAPSHOT_REPOS: GithubRepoSummary[] = [
     language: "Python",
     stars: 6,
     updatedAt: "2025-12-08",
-    url: "https://github.com/suyashghunake",
+    url: "https://github.com/Suya6702",
   },
 ];
 
 export async function fetchGithubActivity(
   env: CacheEnv & { GITHUB_USERNAME?: string; GITHUB_TOKEN?: string }
 ): Promise<GithubActivityResult> {
-  const username = env.GITHUB_USERNAME || "suyashghunake";
+  const username = env.GITHUB_USERNAME || "Suya6702";
   const cacheKey = `gh:repos:${username}`;
 
   const cached = await getCachedValue(env, cacheKey);

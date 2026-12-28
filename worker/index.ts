@@ -495,7 +495,7 @@ app.post("/api/contact", async (c) => {
   }
 
   const { name, email, type, summary } = parsed.data;
-  const recipient = c.env.CONTACT_EMAIL || "hello@suyashghunake.com";
+  const recipient = c.env.CONTACT_EMAIL || "ghunakesuyash2002@gmail.com";
 
   // 1. Resend API (free tier)
   if (c.env.RESEND_API_KEY) {

@@ -25,96 +25,101 @@ export interface LabExperiment {
 export const capabilityPillars: CapabilityPillar[] = [
   {
     index: "01",
-    title: "End-to-End Web Products",
+    title: "LLM, RAG & Information Retrieval",
     summary:
-      "Design systems, responsive React 19 interfaces, optimistic state architecture, and tactile micro-interactions shipped with sub-second paint targets and near-zero layout shift.",
-    tools: ["React 19", "TypeScript", "Next.js / Vite", "Tailwind CSS v4", "Framer Motion"],
-    outcome: "Production UX that earns trust in 3 seconds.",
+      "Hybrid retrieval pipelines (BM25 + dense vector search + RRF + cross-encoder reranking), LangChain RAG chatbots with multi-turn memory, prompt engineering, and structured evaluation.",
+    tools: ["LangChain", "OpenAI API", "Claude API", "ChromaDB", "Pinecone", "MiniLM", "BM25"],
+    outcome: "Recall@5: 0.94 & nDCG@10: 0.88 across 8,200 postings.",
   },
   {
     index: "02",
-    title: "Practical AI & ML Systems",
+    title: "Machine Learning & Computer Vision",
     summary:
-      "Grounded RAG pipelines, schema-validated tool-calling agents, voice STT/TTS orchestration, client-side ML loops, and evaluation telemetry that keep outputs verifiable.",
-    tools: ["Vercel AI SDK", "Gemini API", "Vectorize / pgvector", "Zod", "Workers AI"],
-    outcome: "Reliable AI engineered for production, not demos.",
+      "Sentence embeddings, NLP pipelines, transfer-learned CNN classifiers (ResNet, EfficientNet), data augmentation, and two-stage face/image inference APIs.",
+    tools: ["PyTorch", "Scikit-learn", "OpenCV", "Hugging Face", "ResNet", "EfficientNet"],
+    outcome: "Production-oriented models served cleanly over FastAPI.",
   },
   {
     index: "03",
-    title: "Backend & Edge Architecture",
+    title: "Backend, Databases & Full-Stack",
     summary:
-      "Typed REST & SSE streaming APIs, relational modeling, KV caching strategies, rate limiting, and resilient fallback layers that stay fast under traffic spikes and tight budgets.",
-    tools: ["Node.js", "Python (FastAPI)", "Hono", "Cloudflare Workers", "PostgreSQL", "Docker"],
-    outcome: "Observable APIs with disciplined unit economics.",
+      "High-throughput REST APIs, composite MySQL indexing and query tuning, ETL pipelines, Dockerized deployments, and modern React / Next.js interfaces.",
+    tools: ["Python (FastAPI)", "PHP (Laravel)", "MySQL", "React.js", "Next.js", "Docker", "AWS"],
+    outcome: "112 endpoints engineered & 40% P95 latency reduction.",
   },
 ];
 
 export const experienceTimeline: TimelineEntry[] = [
   {
-    period: "2024 — Present",
-    role: "Full-Stack & AI/ML Software Engineer",
-    organization: "Independent Builder & Product Consulting",
+    period: "Sep 2024 — Jul 2026",
+    role: "Junior Software Developer",
+    organization: "Seaquid Technology Pvt. Ltd · Kolhapur",
     type: "Experience",
     summary:
-      "Designing and shipping complete web applications, agentic RAG co-pilots, and backend APIs for founders, product teams, and applied R&D.",
+      "Engineered multi-tenant analytics APIs, optimized relational database workloads, and delivered the full gym management backend integrated with the Gym AI Chat Coach.",
     highlights: [
-      "Architected edge-deployed AI assistants with Zod-validated tool calling, source citation pills, and Inspect Trace telemetry.",
-      "Reduced inference cost and tail latency through KV edge caching, tiered model routing, and heading-aware retrieval chunking.",
-      "Delivered voice-enabled interfaces with automatic browser/cloud STT & TTS fallbacks and strict zero-hallucination guardrails.",
+      "Engineered 112 REST API endpoints for a multi-tenant analytics platform serving dynamic, data-driven reports to 5+ enterprise clients across industries.",
+      "Reduced API response latency by 40% (2.5s → 1.5s at P95) through composite MySQL index design, query restructuring, and server-side result caching.",
+      "Developed normalized relational schemas for backend data pipelines, reducing average query execution time by 35% by eliminating redundant cross-table joins.",
+      "Delivered full gym management software — member lifecycle, attendance tracking, billing, and trainer assignment — integrated as the structured data backend for the Gym AI Chat Coach.",
+      "Integrated third-party REST APIs (payment gateway, email service, data providers) into the platform backend using standardized adapter patterns.",
     ],
   },
   {
-    period: "2022 — 2024",
-    role: "Software Engineering Builds & Open Source",
-    organization: "Full-Stack Systems & Applied ML",
-    type: "Engineering",
+    period: "Feb 2024 — Apr 2024",
+    role: "Software Developer Intern",
+    organization: "Magna Seating Pvt. Ltd · Pune",
+    type: "Experience",
     summary:
-      "Built typed TypeScript and Python systems across real-time synchronization, document ingestion pipelines, and interactive HTML5 Canvas graphics.",
+      "Automated ERP quality-control ETL pipelines and operations reporting workflows with structured logging for faster diagnostics.",
     highlights: [
-      "Shipped REST/SSE backends, idempotent webhook dispatchers, and PostgreSQL data models with clean migrations.",
-      "Authored reusable vector ingestion scripts, Markov/heuristic browser AI experiments, and accessible UI primitives.",
+      "Built a Python/SQL ETL pipeline to extract, transform, and load quality-control data from an ERP system into a reporting database for downstream analysis.",
+      "Automated Excel report generation via VBA macros, reducing per-report time from 3+ hours to under 10 minutes — an estimated 25+ hours/week saved across a 30-member operations team.",
+      "Introduced structured logging conventions across scripts, reducing mean time to diagnose issues during maintenance cycles.",
     ],
   },
   {
-    period: "B.E. / B.Tech",
-    role: "Computer Science & Engineering",
-    organization: "Update with University Name & Graduation Year",
+    period: "Graduated Jun 2024",
+    role: "B.Tech in Computer Engineering",
+    organization: "KIT's College of Engineering, Kolhapur — Shivaji University",
     type: "Education",
     summary:
-      "Strong foundation in core systems, algorithmic thinking, database internals, and practical machine learning.",
+      "Relevant Coursework: Data Structures & Algorithms, DBMS, Web Development, Software Engineering, System Design.",
     highlights: [
-      "Core coursework: Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, Machine Learning.",
+      "Hugging Face NLP Course — Transformers, tokenization, model fine-tuning pipelines.",
+      "LangChain for LLM Application Development — RAG, agents, memory, retrieval chains.",
+      "OpenAI API in Practice — Prompt engineering, function calling, embeddings.",
     ],
   },
 ];
 
 export const labExperiments: LabExperiment[] = [
   {
+    title: "Plant Disease Detection AI",
+    tag: "Computer Vision",
+    description:
+      "EfficientNet transfer learning classifier across 15+ disease categories with a modular retraining pipeline deployed via FastAPI.",
+    href: "https://github.com/Suya6702",
+  },
+  {
+    title: "AI Document Summarizer",
+    tag: "LLM / FastAPI",
+    description:
+      "LLM-based PDF summarization pipeline with configurable prompts and async FastAPI endpoints for concurrent requests.",
+    href: "https://github.com/Suya6702",
+  },
+  {
+    title: "AI Career Match System",
+    tag: "NLP / Embeddings",
+    description:
+      "Sentence-Transformers embedding recommender ranking career paths by cosine similarity, served via FastAPI.",
+    href: "https://github.com/Suya6702",
+  },
+  {
     title: "Robo Bug Defence",
     tag: "Canvas 2D",
     description:
       "60fps browser defence game with 4 bug classes, orbital lasers, and zero backend calls.",
     href: "#play",
-  },
-  {
-    title: "Fluid Ribbon Particle Engine",
-    tag: "Canvas 2D",
-    description:
-      "Dual-mode additive/multiply physics core with gravity wells, shockwaves & audio reactivity.",
-    href: "#home",
-  },
-  {
-    title: "Heading-Aware RAG Chunker",
-    tag: "Vectorize",
-    description:
-      "TypeScript ingestion CLI that slices Markdown by heading and preserves source citation anchors.",
-    href: "https://github.com/suyashghunake",
-  },
-  {
-    title: "Edge Guardrails & KV Limiter",
-    tag: "Hono",
-    description:
-      "Reusable sliding-window IP limiter and FAQ cache middleware for Cloudflare Workers.",
-    href: "https://github.com/suyashghunake",
   },
 ];

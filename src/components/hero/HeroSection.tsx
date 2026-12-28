@@ -1,6 +1,6 @@
 import { useCallback, useState, type RefObject } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, Github, Linkedin } from "lucide-react";
+import { ArrowDownRight, FileText, Github, Linkedin } from "lucide-react";
 import { siteConfig } from "../../data/siteConfig";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { ScrambleText } from "./ScrambleText";
@@ -11,7 +11,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ portraitAnchorRef, onReplayGather }: HeroSectionProps) {
-  const { navigateToSection, theme } = usePortfolio();
+  const { navigateToSection, setResumeOpen, theme } = usePortfolio();
   const [nameDone, setNameDone] = useState(false);
 
   const handleNameComplete = useCallback(() => {
@@ -47,16 +47,16 @@ export function HeroSection({ portraitAnchorRef, onReplayGather }: HeroSectionPr
             </span>
           </h1>
 
-          {/* Supporting Subheadline — Scramble reveals right after name finishes */}
+          {/* Supporting Subheadline — uses siteConfig.headline */}
           <p className="type-lead mt-6 min-h-[4.5rem] max-w-xl text-[var(--text-secondary)]">
             <ScrambleText
-              text={siteConfig.subheadline}
+              text={siteConfig.headline}
               start={nameDone}
               durationMs={1100}
             />
           </p>
 
-          {/* Primary Action */}
+          {/* Primary Actions */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -70,6 +70,15 @@ export function HeroSection({ portraitAnchorRef, onReplayGather }: HeroSectionPr
             >
               Explore Work
               <ArrowDownRight className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              className="btn-outline"
+            >
+              <FileText className="h-4 w-4 text-[var(--accent-primary)]" />
+              Resume
             </button>
           </motion.div>
         </div>
@@ -100,25 +109,29 @@ export function HeroSection({ portraitAnchorRef, onReplayGather }: HeroSectionPr
       {/* Bottom Direct Links Strip */}
       <div className="relative z-10 mx-auto mt-10 flex w-full max-w-6xl items-center justify-end px-5 sm:px-8">
         <div className="flex items-center gap-5 text-[0.72rem] font-mono uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-          <a
-            href={siteConfig.social.github}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-primary)]"
-          >
-            <Github className="h-3.5 w-3.5" />
-            GitHub
-          </a>
+          {siteConfig.social.github && (
+            <a
+              href={siteConfig.social.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-primary)]"
+            >
+              <Github className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+          )}
 
-          <a
-            href={siteConfig.social.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-primary)]"
-          >
-            <Linkedin className="h-3.5 w-3.5" />
-            LinkedIn
-          </a>
+          {siteConfig.social.linkedin && (
+            <a
+              href={siteConfig.social.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-primary)]"
+            >
+              <Linkedin className="h-3.5 w-3.5" />
+              LinkedIn
+            </a>
+          )}
         </div>
       </div>
     </section>
